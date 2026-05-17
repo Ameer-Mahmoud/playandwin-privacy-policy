@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>الوثائق القانونية – العب واكسب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════ إعدادات المتغيرات والألوان ═══════════════════ */
+:root{
+  --bg:#f8f9fa;
+  --surface:#ffffff;
+  --border:#e2e8f0;
+  --border-hover:#cbd5e1;
+  
+  --primary:#1a3a6b;
+  --primary-light:#2c5282;
+  
+  --orange:#f59e0b;
+  --orange-dark:#c67623;
+  --orange-light:#fffbeb;
+  
+  --green:#10b981;
+  --green-light:#ecfdf5;
+  
+  --red:#ef4444;
+  --red-light:#fef2f2;
+  
+  --blue:#3b82f6;
+  --blue-light:#eff6ff;
+  
+  --purple:#8b5cf6;
+  --purple-light:#f5f3ff;
+  
+  --text:#1e293b;
+  --muted:#64748b;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+/* ═══════════════════ تنسيقات عامة ═══════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;outline:none;}
+
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+a{text-decoration:none;color:inherit;}
+
+/* ═══════════════════ الهيدر (Header) ═══════════════════ */
+header{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:16px 20px;
+  text-align:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+header h1{font-size:1.1rem;font-weight:800;color:var(--primary);letter-spacing:-0.5px;}
+header p{font-size:0.75rem;color:var(--muted);margin-top:4px;}
+
+/* ═══════════════════ التبويبات (Tabs) ═══════════════════ */
+.tabs-container{
+  max-width:720px;
+  margin:20px auto 0;
+  padding:0 16px;
+}
+.tabs{
+  display:flex;
+  gap:10px;
+  background:var(--surface);
+  padding:6px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+
+.tab-btn{
+  flex:1;
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  background:transparent;
+  font-family:'Cairo',sans-serif;
+  font-size:0.9rem;
+  font-weight:700;
+  color:var(--muted);
+  cursor:pointer;
+  transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+
+.tab-btn:hover{background:var(--bg);color:var(--primary);}
+.tab-btn.active{
+  background:var(--primary);
+  color:#fff;
+  box-shadow:0 2px 4px rgba(26, 58, 107, 0.3);
+}
+
+/* ═══════════════════ المحتوى (Content) ═══════════════════ */
+.tab-content{
+  display:none;
+  max-width:720px;
+  margin:0 auto;
+  padding:24px 16px 80px; /* Padding bottom for footer space */
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.tab-content.active{display:block;}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════ البطاقات (Cards) ═══════════════════ */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  margin-bottom:16px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover{
+  border-color:var(--border-hover);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.card-header{
+  background:var(--bg);
+  padding:16px 20px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  border-bottom:1px solid var(--border);
+}
+
+.card-icon{
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.3rem;
+  flex-shrink:0;
+}
+
+.card-meta{display:flex;flex-direction:column;justify-content:center;}
+.card-section{font-size:0.7rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:2px;}
+.card-title{font-size:1.05rem;font-weight:800;color:var(--primary);line-height:1.3;}
+
+.card-body{padding:20px;}
+
+/* ═══════════════════ عناصر النصوص والقوائم ═══════════════════ */
+.simple-text{font-size:0.9rem;color:var(--muted);line-height:1.8;text-align:justify;}
+
+.subtitle{font-size:0.85rem;font-weight:700;color:var(--text);margin:16px 0 10px;display:flex;align-items:center;gap:6px;}
+.subtitle::before{content:'';width:4px;height:16px;background:var(--orange);border-radius:2px;display:block;}
+
+.bullet{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 16px;
+  margin-bottom:10px;
+  transition: background 0.2s;
+}
+.bullet:hover{background:#fff;}
+
+.bullet-dot{
+  width:10px;height:10px;
+  border-radius:50%;
+  background:var(--orange);
+  flex-shrink:0;
+  margin-top:6px;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+}
+.bullet p{font-size:0.88rem;color:var(--text);line-height:1.6;}
+
+/* ═══════════════════ التنبيهات (Highlights) ═══════════════════ */
+.highlight{
+  border-radius:12px;
+  padding:14px 16px;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:10px;
+  border:1px solid transparent;
+}
+.highlight p{font-size:0.87rem;line-height:1.7;}
+.highlight a{font-weight:800;text-decoration:underline;text-underline-offset:3px;}
+
+/* ═══════════════════ بطاقة التواصل (Contact) ═══════════════════ */
+.contact-card{
+  background:var(--surface);
+  border-radius:20px;
+  padding:30px 24px;
+  text-align:center;
+  margin-top:24px;
+  border:2px dashed var(--orange);
+  background:var(--orange-light);
+}
+.contact-card h3{font-size:1.2rem;font-weight:800;margin-bottom:8px;color:var(--primary);}
+.contact-card p{font-size:0.9rem;color:var(--muted);margin-bottom:20px;}
+
+.email-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 24px;
+  border-radius:12px;
+  border:2px solid var(--border);
+  background:var(--surface);
+  color:var(--primary);
+  font-family:'Cairo',sans-serif;
+  font-size:0.95rem;
+  font-weight:800;
+  transition:all 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+.email-btn:hover{
+  border-color:var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  background:var(--primary);
+  color:#fff;
+}
+
+/* ═══════════════════ التذييل (Footer) ═══════════════════ */
+.update-badge{
+  text-align:center;
+  padding:30px 0 10px;
+  font-size:0.8rem;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.update-badge span{color:var(--orange);font-weight:800;}
+
+footer{
+  margin-top:auto;
+  text-align:center;
+  padding:24px;
+  border-top:1px solid var(--border);
+  background:var(--surface);
+  font-size:0.8rem;
+  color:var(--muted);
+}
+footer a{color:var(--primary);font-weight:700;transition:color 0.2s;}
+footer a:hover{color:var(--orange);}
+
+/* ═══════════════════ تخصيص الألوان حسب السياق ═══════════════════ */
+.bg-blue-light{background:var(--blue-light); color:var(--primary);}
+.bg-green-light{background:var(--green-light); color:var(--green);}
+.bg-purple-light{background:var(--purple-light); color:var(--purple);}
+.bg-red-light{background:var(--red-light); color:var(--red);}
+.bg-orange-light{background:var(--orange-light); color:var(--orange-dark);}
+
+.txt-orange-dark{color:var(--orange-dark);}
+.txt-green{color:var(--green);}
+.txt-red{color:var(--red);}
+
+.border-orange{border-color:rgba(245,158,11,0.3);}
+.border-green{border-color:rgba(16,185,129,0.3);}
+.border-red{border-color:rgba(239,68,68,0.3);}
+
+/* ═══════════════════ التجاوب مع الشاشات الصغيرة ═══════════════════ */
+@media (max-width: 480px) {
+  header h1{font-size:1rem;}
+  .card-header{padding:12px 16px;}
+  .card-body{padding:16px;}
+  .tab-btn{font-size:0.8rem;flex-direction:column;gap:4px;padding:12px 6px;}
+  .tab-btn span{font-size:1.2rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>الوثائق القانونية – العب واكسب</h1>
+  <p>آخر تحديث: أبريل 2026</p>
+</header>
+
+<div class="tabs-container">
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('privacy', this)" role="tab" aria-selected="true" aria-controls="privacy">
+      <span>🔒</span> سياسة الخصوصية
+    </button>
+    <button class="tab-btn" onclick="switchTab('terms', this)" role="tab" aria-selected="false" aria-controls="terms">
+      <span>📜</span> شروط الاستخدام
+    </button>
+  </div>
+</div>
+
+<main>
+  <!-- ═══════════════════ سياسة الخصوصية ═══════════════════ -->
+  <div id="privacy" class="tab-content active" role="tabpanel">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-orange-light">👋</div>
+        <div class="card-meta"><span class="card-section">تمهيد</span><span class="card-title">مرحباً بك</span></div>
+      </div>
+      <div class="card-body">
+        <p class="simple-text">مرحباً بك في تطبيق العب واكسب. نحن نُقدّر خصوصيتك ونحرص على حماية بياناتك. توضّح هذه السياسة كيفية جمع واستخدام وحماية معلوماتك.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-blue-light">📋</div>
+        <div class="card-meta"><span class="card-section">القسم الأول</span><span class="card-title">المعلومات التي نجمعها</span></div>
+      </div>
+      <div class="card-body">
+        <p class="subtitle">أ) معلومات شخصية:</p>
+        <div class="bullet"><div class="bullet-dot"></div><p>الاسم الذي تُدخله عند التسجيل</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>البريد الإلكتروني (عند تسجيل الدخول عبر Google)</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>رقم الهاتف</p></div>
+        
+        <p class="subtitle">ب) بيانات الاستخدام:</p>
+        <div class="bullet"><div class="bullet-dot"></div><p>نتائج الألعاب والنقاط المكتسبة</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>ترتيبك في لوحة المتصدرين</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>مدة الاستخدام والتفاعل داخل التطبيق</p></div>
+        
+        <p class="subtitle">ج) بيانات الجهاز:</p>
+        <div class="bullet"><div class="bullet-dot"></div><p>نوع الجهاز ونظام التشغيل</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>معلومات تقنية عامة لتحسين الأداء</p></div>
+        
+        <div class="highlight bg-orange-light border-orange">
+          <span style="font-size:1.2rem;">⚡</span>
+          <p class="txt-orange-dark">
+            نستخدم Google AdMob لتقديم الإعلانات. قد تجمع جوجل بيانات معينة لتخصيص الإعلانات. 
+            <a href="https://policies.google.com/privacy" target="_blank">عرض سياسة خصوصية Google</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-green-light">⚙️</div>
+        <div class="card-meta"><span class="card-section">القسم الثاني</span><span class="card-title">كيفية استخدام المعلومات</span></div>
+      </div>
+      <div class="card-body">
+        <div class="bullet"><div class="bullet-dot"></div><p>تشغيل التطبيق وتحسين تجربة المستخدم</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>حفظ نقاطك وترتيبك في لوحة المتصدرين</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>منع الغش والاحتيال وحماية المستخدمين</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>عرض إعلانات ملائمة لاهتماماتك</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>تحليل أداء التطبيق وتطويره</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-blue-light">🤝</div>
+        <div class="card-meta"><span class="card-section">القسم الثالث</span><span class="card-title">مشاركة البيانات</span></div>
+      </div>
+      <div class="card-body">
+        <div class="highlight bg-green-light border-green" style="margin-bottom:16px;">
+          <span style="font-size:1.2rem;">🔒</span><p class="txt-green">نحن لا نبيع بياناتك الشخصية لأي طرف ثالث تحت أي ظرف.</p>
+        </div>
+        <div class="bullet"><div class="bullet-dot"></div><p>مزودو خدمات التحليل والأمان والإعلانات (Firebase – AdMob)</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>الجهات القانونية إذا طُلب ذلك رسمياً</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-purple-light">🔗</div>
+        <div class="card-meta"><span class="card-section">القسم الرابع</span><span class="card-title">خدمات الطرف الثالث</span></div>
+      </div>
+      <div class="card-body">
+        <div class="bullet"><div class="bullet-dot"></div><p>Firebase Authentication – إدارة تسجيل الدخول</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>Cloud Firestore – تخزين البيانات السحابي</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>Firebase Storage – تخزين الصور الشخصية</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>Firebase Analytics – تحليل استخدام التطبيق</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>Firebase Crashlytics – رصد الأخطاء التقنية</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>Google AdMob – عرض الإعلانات</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-green-light">🛡️</div>
+        <div class="card-meta"><span class="card-section">القسم الخامس</span><span class="card-title">الأمان وحماية البيانات</span></div>
+      </div>
+      <div class="card-body">
+        <p class="simple-text">نتخذ إجراءات أمنية معيارية لحماية بياناتك من الوصول غير المصرح به أو الفقدان.</p>
+        <div class="highlight bg-orange-light border-orange" style="margin-top:16px;">
+          <span style="font-size:1.2rem;">⚠️</span><p class="txt-orange-dark">لا يوجد نظام رقمي آمن بنسبة 100%. نبذل قصارى جهدنا لضمان أعلى مستويات الحماية.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-red-light">👶</div>
+        <div class="card-meta"><span class="card-section">القسم السادس</span><span class="card-title">خصوصية الأطفال</span></div>
+      </div>
+      <div class="card-body">
+        <div class="highlight bg-red-light border-red">
+          <span style="font-size:1.2rem;">🔞</span><p class="txt-red">التطبيق مُخصص للمستخدمين من عمر 13 سنة فأكثر. إذا اكتشفنا حساباً لطفل دون 13 سنة سنحذف بياناته فوراً.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-orange-light">✅</div>
+        <div class="card-meta"><span class="card-section">القسم السابع</span><span class="card-title">حقوق المستخدم</span></div>
+      </div>
+      <div class="card-body">
+        <div class="bullet"><div class="bullet-dot"></div><p>طلب الاطلاع على بياناتك المحفوظة لدينا</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>طلب حذف حسابك وبياناتك بالكامل</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>إيقاف استخدام التطبيق في أي وقت بدون أي قيود</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-blue-light">🔄</div>
+        <div class="card-meta"><span class="card-section">القسم الثامن</span><span class="card-title">تحديثات السياسة</span></div>
+      </div>
+      <div class="card-body">
+        <p class="simple-text">قد نُحدّث هذه السياسة من وقت لآخر. سيتم نشر أي تغييرات داخل التطبيق مع تحديث تاريخ آخر مراجعة.</p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <h3>📧 تواصل معنا</h3>
+      <p>لأي استفسار يتعلق بخصوصيتك أو بياناتك</p>
+      <a href="mailto:el3abwaeksb@gmail.com" class="email-btn">✉ el3abwaeksb@gmail.com</a>
+    </div>
+
+    <div class="update-badge">📅 آخر تحديث: <span>أبريل 2026</span></div>
+  </div>
+
+  <!-- ═══════════════════ شروط الاستخدام ═══════════════════ -->
+  <div id="terms" class="tab-content" role="tabpanel">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-orange-light">📱</div>
+        <div class="card-meta"><span class="card-section">القسم الأول</span><span class="card-title">وصف التطبيق</span></div>
+      </div>
+      <div class="card-body">
+        <p class="simple-text">العب واكسب هو تطبيق ألعاب ترفيهي يُتيح للمستخدمين تجربة الألعاب ومنافسة الآخرين وجمع النقاط وتصدر قائمة المتصدرين.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-green-light">✍️</div>
+        <div class="card-meta"><span class="card-section">القسم الثاني</span><span class="card-title">قبول الشروط</span></div>
+      </div>
+      <div class="card-body">
+        <div class="highlight bg-orange-light border-orange">
+          <span style="font-size:1.2rem;">⚡</span><p class="txt-orange-dark">باستخدامك للتطبيق فإنك تُقرّ بقراءة هذه الشروط والموافقة الكاملة عليها. إذا كنت لا توافق، يجب عليك التوقف عن استخدام التطبيق فوراً.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-orange-light">🏆</div>
+        <div class="card-meta"><span class="card-section">القسم الثالث</span><span class="card-title">نظام النقاط</span></div>
+      </div>
+      <div class="card-body">
+        <div class="bullet"><div class="bullet-dot"></div><p>يتم منح النقاط بناءً على أداء المستخدم الفعلي في الألعاب</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>النقاط ليست أموالاً حقيقية ولا تُمثّل أي قيمة نقدية قابلة للتحويل</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>يحق للإدارة تعديل النقاط في حالات اكتشاف تلاعب أو خلل فني</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-green-light">🎁</div>
+        <div class="card-meta"><span class="card-section">القسم الرابع</span><span class="card-title">المكافآت</span></div>
+      </div>
+      <div class="card-body">
+        <div class="bullet"><div class="bullet-dot"></div><p>قد تتوفر مكافآت للمستخدمين المتميزين وفقاً للمعايير المعلنة</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>لا توجد ضمانات مطلقة بضرورة الحصول على مكافآت معينة</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>يحق للإدارة تعديل أو إيقاف نظام المكافآت في الظروف الملائمة</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-red-light">🚫</div>
+        <div class="card-meta"><span class="card-section">القسم الخامس</span><span class="card-title">المحظورات</span></div>
+      </div>
+      <div class="card-body">
+        <div class="bullet"><div class="bullet-dot"></div><p>استخدام برامج الغش أو التلاعب في نتائج الألعاب</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>استغلال الأخطاء التقنية المكتشفة</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>إنشاء حسابات متعددة لتضخيم النقاط بالاحتيال</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>أي سلوك عدواني يُضر ببيئة التنافس النزيه</p></div>
+        <div class="highlight bg-red-light border-red" style="margin-top:8px;">
+          <span style="font-size:1.2rem;">⛔</span><p class="txt-red">في حالة المخالفة، نحتفظ بالحق في إيقاف أو حذف الحساب فوراً دون تعويض، ومصادرة كافة النقاط.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-blue-light">⚖️</div>
+        <div class="card-meta"><span class="card-section">القسم السادس</span><span class="card-title">حدود المسؤولية</span></div>
+      </div>
+      <div class="card-body">
+        <div class="bullet"><div class="bullet-dot"></div><p>الشركة غير مُلزمة بالتعويض في حال فقدان البيانات لأسباب خارجة عن إرادتنا</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>يجوز إيقاف الخدمات لغرض الصيانة الدورية</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>أي خسارة ناتجة عن استخدام التطبيق تقع على عاتق المستخدم</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-blue-light">🔄</div>
+        <div class="card-meta"><span class="card-section">القسم السابع</span><span class="card-title">تعديل الشروط</span></div>
+      </div>
+      <div class="card-body">
+        <p class="simple-text">قد تجري الإدارة تعديلات على هذه الشروط مستقبلاً. الاستمرار باللعب يشكل موافقة صريحة على التعديلات.</p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <h3>📧 تواصل معنا</h3>
+      <p>لأي استفسار يتعلق بشروط الاستخدام</p>
+      <a href="mailto:el3abwaeksb@gmail.com" class="email-btn">✉ el3abwaeksb@gmail.com</a>
+    </div>
+
+    <div class="update-badge">📅 آخر تحديث: <span>أبريل 2026</span></div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 العب واكسب · <a href="https://ameer-mahmoud.github.io" target="_blank">ameer-mahmoud.github.io</a></p>
+</footer>
+
+<script>
+// دالة التبديل بين التبويبات مع تحسين الأداء والوصول
+function switchTab(tabId, btnElement) {
+  // 1. إخفاء جميع المحتويات
+  const contents = document.querySelectorAll('.tab-content');
+  contents.forEach(content => {
+    content.classList.remove('active');
+    // إعادة تشغيل الأنيميشن عند الفتح مرة أخرى
+    content.style.animation = 'none';
+    content.offsetHeight; /* trigger reflow */
+    content.style.animation = null; 
+  });
+
+  // 2. إزالة التنشيط من جميع الأزرار
+  const buttons = document.querySelectorAll('.tab-btn');
+  buttons.forEach(btn => {
+    btn.classList.remove('active');
+    btn.setAttribute('aria-selected', 'false');
+  });
+
+  // 3. تفعيل التبويب المطلوب
+  const activeContent = document.getElementById(tabId);
+  if(activeContent) {
+    activeContent.classList.add('active');
+    // تمرير الشاشة للأعلى بسلاسة لتجنب تشتت المستخدم
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+
+  // 4. تفعيل الزر المضغوط
+  if(btnElement) {
+    btnElement.classList.add('active');
+    btnElement.setAttribute('aria-selected', 'true');
+  }
+}
+</script>
+</body>
+</html>
+```
