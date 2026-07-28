@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -194,6 +193,19 @@ header p{font-size:0.75rem;color:var(--muted);margin-top:4px;}
 }
 .bullet p{font-size:0.88rem;color:var(--text);line-height:1.6;}
 
+.step-num{
+  width:26px;height:26px;
+  border-radius:50%;
+  background:var(--primary);
+  color:#fff;
+  font-size:0.8rem;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
 /* ═══════════════════ التنبيهات (Highlights) ═══════════════════ */
 .highlight{
   border-radius:12px;
@@ -297,7 +309,7 @@ footer a:hover{color:var(--orange);}
 
 <header>
   <h1>الوثائق القانونية – العب واكسب</h1>
-  <p>آخر تحديث: أبريل 2026</p>
+  <p>آخر تحديث: يوليو 2026</p>
 </header>
 
 <div class="tabs-container">
@@ -437,11 +449,33 @@ footer a:hover{color:var(--orange);}
 
     <div class="card">
       <div class="card-header">
-        <div class="card-icon bg-blue-light">🔄</div>
-        <div class="card-meta"><span class="card-section">القسم الثامن</span><span class="card-title">تحديثات السياسة</span></div>
+        <div class="card-icon bg-red-light">🗑️</div>
+        <div class="card-meta"><span class="card-section">القسم الثامن</span><span class="card-title">حذف الحساب والبيانات</span></div>
       </div>
       <div class="card-body">
-        <p class="simple-text">قد نُحدّث هذه السياسة من وقت لآخر. سيتم نشر أي تغييرات داخل التطبيق مع تحديث تاريخ آخر مراجعة.</p>
+        <p class="simple-text">يمكن لمستخدمي تطبيق <strong>"العب واكسب"</strong> (Ameer Mahmoud) طلب حذف الحساب وجميع البيانات المرتبطة به في أي وقت، مباشرة من داخل التطبيق دون الحاجة للتواصل مع الدعم الفني.</p>
+
+        <p class="subtitle">خطوات حذف الحساب:</p>
+        <div class="bullet"><div class="step-num">1</div><p>افتح التطبيق وسجّل الدخول إلى حسابك</p></div>
+        <div class="bullet"><div class="step-num">2</div><p>انتقل إلى تاب <strong>"البروفايل"</strong> من القائمة السفلية</p></div>
+        <div class="bullet"><div class="step-num">3</div><p>مرّر الشاشة للأسفل حتى تصل إلى خيار <strong>"حذف الحساب"</strong></p></div>
+        <div class="bullet"><div class="step-num">4</div><p>اضغط على <strong>"حذف الحساب"</strong> ثم اضغط <strong>"موافقة"</strong> في رسالة التأكيد التي تظهر</p></div>
+
+        <p class="subtitle">البيانات التي يتم حذفها:</p>
+        <div class="bullet"><div class="bullet-dot"></div><p>الاسم والبريد الإلكتروني ورقم الهاتف</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>الصورة الشخصية المخزّنة على Firebase Storage</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>نتائج الألعاب والنقاط المكتسبة وترتيبك في لوحة المتصدرين</p></div>
+        <div class="bullet"><div class="bullet-dot"></div><p>أي بيانات أخرى مرتبطة بحسابك على Cloud Firestore</p></div>
+
+        <div class="highlight bg-green-light border-green" style="margin-top:8px;">
+          <span style="font-size:1.2rem;">✅</span>
+          <p class="txt-green">فور تأكيد الطلب، تُحذف جميع بياناتك بشكل نهائي وكامل من أنظمتنا، ولا يتم الاحتفاظ بأي نسخة منها لدينا بعد ذلك.</p>
+        </div>
+
+        <div class="highlight bg-orange-light border-orange">
+          <span style="font-size:1.2rem;">⏱️</span>
+          <p class="txt-orange-dark">لا توجد أي فترة إضافية للاحتفاظ بالبيانات بعد تأكيد الحذف؛ العملية فورية ولا يمكن التراجع عنها أو استرجاع البيانات بعد إتمامها.</p>
+        </div>
       </div>
     </div>
 
@@ -451,7 +485,7 @@ footer a:hover{color:var(--orange);}
       <a href="mailto:el3abwaeksb@gmail.com" class="email-btn">✉ el3abwaeksb@gmail.com</a>
     </div>
 
-    <div class="update-badge">📅 آخر تحديث: <span>أبريل 2026</span></div>
+    <div class="update-badge">📅 آخر تحديث: <span>يوليو 2026</span></div>
   </div>
 
   <!-- ═══════════════════ شروط الاستخدام ═══════════════════ -->
@@ -547,7 +581,7 @@ footer a:hover{color:var(--orange);}
       <a href="mailto:el3abwaeksb@gmail.com" class="email-btn">✉ el3abwaeksb@gmail.com</a>
     </div>
 
-    <div class="update-badge">📅 آخر تحديث: <span>أبريل 2026</span></div>
+    <div class="update-badge">📅 آخر تحديث: <span>يوليو 2026</span></div>
   </div>
 </main>
 
@@ -595,4 +629,3 @@ function switchTab(tabId, btnElement) {
 </script>
 </body>
 </html>
-```
